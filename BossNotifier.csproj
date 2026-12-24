@@ -1,74 +1,34 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
-    <PropertyGroup>
-        <TargetFramework>netstandard2.1</TargetFramework>
-        <AssemblyName>BossNotifier</AssemblyName>
-        <RootNamespace>BossNotifier</RootNamespace>
-        <LangVersion>latest</LangVersion>
-        <Version>1.2.1</Version>
-        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    </PropertyGroup>
-
-<ItemGroup>
-    <None Include="custom_bosses.json">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-</ItemGroup>
-
-    <ItemGroup>
-        <Reference Include="Assembly-CSharp">
-            <HintPath>F:\SPT\EscapeFromTarkov_Data\Managed\Assembly-CSharp.dll</HintPath>
-            <Private>false</Private>
-        </Reference>
-        <Reference Include="Comfort">
-            <HintPath>F:\SPT\EscapeFromTarkov_Data\Managed\Comfort.dll</HintPath>
-            <Private>false</Private>
-        </Reference>
-        <Reference Include="UnityEngine">
-            <HintPath>F:\SPT\EscapeFromTarkov_Data\Managed\UnityEngine.dll</HintPath>
-            <Private>false</Private>
-        </Reference>
-        <Reference Include="UnityEngine.CoreModule">
-            <HintPath>F:\SPT\EscapeFromTarkov_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
-            <Private>false</Private>
-        </Reference>
-        <Reference Include="UnityEngine.PhysicsModule">
-            <HintPath>F:\SPT\EscapeFromTarkov_Data\Managed\UnityEngine.PhysicsModule.dll</HintPath>
-            <Private>false</Private>
-        </Reference>
-        <Reference Include="UnityEngine.TextRenderingModule">
-            <HintPath>F:\SPT\EscapeFromTarkov_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
-            <Private>false</Private>
-        </Reference>
-        <Reference Include="BepInEx">
-            <HintPath>F:\SPT\BepInEx\core\BepInEx.dll</HintPath>
-            <Private>false</Private>
-        </Reference>
-        <Reference Include="0Harmony">
-            <HintPath>F:\SPT\BepInEx\core\0Harmony.dll</HintPath>
-            <Private>false</Private>
-        </Reference>
-        <Reference Include="spt-reflection">
-            <HintPath>F:\SPT\BepInEx\plugins\spt\spt-reflection.dll</HintPath>
-            <Private>false</Private>
-        </Reference>
-        <Reference Include="Newtonsoft.Json">
-            <HintPath>F:\SPT\EscapeFromTarkov_Data\Managed\Newtonsoft.Json.dll</HintPath>
-            <Private>false</Private>
-        </Reference>
-    </ItemGroup>
-
-<Target Name="PostBuild" AfterTargets="Build">
-    <!-- Crea la struttura corretta con sottocartella BossNotifier -->
-    <MakeDir Directories="$(ProjectDir)release\BepInEx\plugins\BossNotifier" />
-    
-    <!-- Copia DLL e JSON nella sottocartella -->
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ProjectDir)release\BepInEx\plugins\BossNotifier" />
-    <Copy SourceFiles="$(TargetDir)custom_bosses.json" DestinationFolder="$(ProjectDir)release\BepInEx\plugins\BossNotifier" />
-    
-    <!-- Crea ZIP -->
-    <ZipDirectory SourceDirectory="$(ProjectDir)release" DestinationFile="$(ProjectDir)BossNotifier-$(Version).zip" Overwrite="true" />
-    <RemoveDir Directories="$(ProjectDir)release" />
-</Target>
-
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- dotnet build -c Release                    (build only; add -p:SPTPath="D:\YourSPT" if it is not in C:\SPT)
+       dotnet build -c Release -p:Deploy=true     (build and copy into the SPT 5.0 plugins folder) -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>BossNotifier</AssemblyName>
+    <RootNamespace>BossNotifier</RootNamespace>
+    <Version>1.2.1-spt5.3</Version>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <!-- Keeps the builder's own folder names out of the dll -->
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+    <SPTPath Condition="'$(SPTPath)' == ''">C:\SPT</SPTPath>
+    <Bep>$(SPTPath)\BepInEx</Bep>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(Bep)\core\BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(Bep)\core\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(Bep)\core\BepInEx.Unity.Common.dll" Private="false" />
+    <Reference Include="$(Bep)\core\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(Bep)\core\Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(Bep)\core\0Harmony.dll" Private="false" />
+    <Reference Include="$(Bep)\core\SemanticVersioning.dll" Private="false" />
+    <Reference Include="$(Bep)\plugins\sptushonka\SPTushonka.Reflection.dll" Private="false" />
+    <Reference Include="$(Bep)\interop\*.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="DeployToSPT" AfterTargets="Build" Condition="'$(Deploy)' == 'true'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Bep)\plugins" />
+  </Target>
 </Project>
