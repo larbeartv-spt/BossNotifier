@@ -1,5 +1,7 @@
 # BossNotifier: unofficial SPT 5.0 port
 
+> ✅ **There is an official SPT 5.0 version now:** [BossNotifier 2.0.0](https://github.com/Mattexe21/BossNotifier/releases/tag/v2.0.0) by Mattexe, released on 26 December 2026. Please use that one. This port stays here for anyone who still needs it.
+
 An unofficial port of **[BossNotifier](https://github.com/Mattexe21/BossNotifier)** by **Mattexe**. All credit for the idea and design goes to them. They did not make or check this port, so please don't ask them for support. If they release their own 5.0 version, use that instead.
 
 > **SPT 5.0.0** (EFT 1.3.5.1.48982). Back up your profile (`SPT_Runtime\user\profiles`) before installing.
